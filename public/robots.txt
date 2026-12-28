@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Add your production sitemap URL here once the site is live, for example:
-# Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://axiswebagency.vercel.app/sitemap.xml

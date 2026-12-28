@@ -2,7 +2,7 @@
  * Axis Web Agency — site configuration.
  *
  * Everything that needs real agency details lives in this one file.
- * Items marked PLACEHOLDER are demo values and are labelled in the UI.
+ * Demo values are marked in the comments below and are not labelled in the UI.
  */
 window.AXIS_CONFIG = {
   brand: {
@@ -13,14 +13,14 @@ window.AXIS_CONFIG = {
 
   // Axis WhatsApp number in international format, digits only: +91 74087 75410.
   whatsappNumber: '917408775410',
-  // Human-readable version shown on the contact page.
+  // Human-readable version. Not shown in the UI — only the WhatsApp button is.
   whatsappDisplay: '+91 74087 75410',
   // Prefilled message that opens in WhatsApp. Keep it short and friendly.
   whatsappMessage:
     "Hi Axis, I'd like to talk about a project. Could you tell me a bit more about how you work?",
 
-  // PLACEHOLDER: the real inbox has not been supplied yet, so this demo address
-  // is shown with a visible "Placeholder" tag.
+  // Demo inbox — replace with the real address when ready. The flag is for your
+  // own tracking only; nothing is labelled in the UI.
   email: 'hello@axiswebagency.example',
   emailIsPlaceholder: true,
 
@@ -30,14 +30,11 @@ window.AXIS_CONFIG = {
   // Formspree endpoint) to post there directly instead.
   contactEndpoint: '/api/contact',
 
-  // PLACEHOLDER: replace with real profile URLs and set placeholder: false.
-  // Placeholder links are labelled in the UI and do not navigate anywhere.
+  // Replace with real profile URLs and set placeholder: false. Until then the
+  // links stay visible but do not navigate anywhere (no label is shown).
   socials: [
     { label: 'Instagram', url: '#', placeholder: true },
     { label: 'LinkedIn', url: '#', placeholder: true },
     { label: 'X', url: '#', placeholder: true },
   ],
-
-  // Set to false to hide the note about the remaining email/social placeholders.
-  showPlaceholderNote: true,
 };

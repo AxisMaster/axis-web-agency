@@ -144,6 +144,12 @@
       A.hydrateIcons(caseRoot);
     } else {
       document.title = project.title + ' — Axis Web Agency';
+      // Point canonical + og:url at this specific case study.
+      var caseUrl = window.location.origin + '/work/' + encodeURIComponent(project.slug);
+      var canon = document.querySelector('link[data-dynamic-canonical]');
+      if (canon) canon.setAttribute('href', caseUrl);
+      var ogUrl = document.querySelector('meta[data-dynamic-og-url]');
+      if (ogUrl) ogUrl.setAttribute('content', caseUrl);
       var next = projects[(idx + 1) % projects.length];
       var serviceId = CATEGORY_SERVICE[project.category] || '';
       var contactHref = '/contact?service=' + encodeURIComponent(serviceId);

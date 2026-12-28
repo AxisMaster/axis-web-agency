@@ -361,13 +361,6 @@
   });
   $$('[data-config-email]').forEach(function (el) {
     el.textContent = cfg.email || '';
-    if (cfg.emailIsPlaceholder) {
-      el.appendChild(document.createTextNode(' '));
-      var tag = document.createElement('span');
-      tag.className = 'placeholder-tag';
-      tag.textContent = 'Placeholder';
-      el.appendChild(tag);
-    }
   });
   $$('[data-config-email-link]').forEach(function (el) {
     el.setAttribute('href', 'mailto:' + (cfg.email || ''));
@@ -375,14 +368,12 @@
   $$('[data-socials]').forEach(function (list) {
     list.innerHTML = (cfg.socials || [])
       .map(function (s) {
+        // Socials without a real URL yet (placeholder: true in config.js) stay
+        // visible but inert; clicking them does nothing until a URL is added.
         var attrs = s.placeholder
-          ? ' data-placeholder-link aria-disabled="true" title="Placeholder social link — add the real URL in assets/js/config.js"'
+          ? ' data-placeholder-link aria-disabled="true"'
           : ' target="_blank" rel="noopener noreferrer"';
-        return (
-          '<li><a href="' + esc(s.url || '#') + '"' + attrs + '>' + esc(s.label) +
-          (s.placeholder ? ' <span class="placeholder-tag">Placeholder</span>' : '') +
-          '</a></li>'
-        );
+        return '<li><a href="' + esc(s.url || '#') + '"' + attrs + '>' + esc(s.label) + '</a></li>';
       })
       .join('');
   });
@@ -391,18 +382,9 @@
   });
   $$('[data-placeholder-link]').forEach(function (el) {
     el.setAttribute('aria-disabled', 'true');
-    el.setAttribute('title', 'Placeholder link — add the real URL in assets/js/config.js');
     el.addEventListener('click', function (e) {
       e.preventDefault();
     });
-  });
-  $$('[data-demo-note]').forEach(function (el) {
-    if (cfg.showPlaceholderNote === false) el.hidden = true;
-  });
-  $$('[data-demo-note-text]').forEach(function (el) {
-    el.innerHTML =
-      '<strong>Still to replace:</strong> the email address and social links below are placeholders. ' +
-      'WhatsApp (+91 74087 75410) is live. Update the remaining details in <code>assets/js/config.js</code> before launch.';
   });
 
   /* ---------------------------------------------------------------------
