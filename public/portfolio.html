@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio — Websites, Applications &amp; Automation | Axis Web Agency</title>
+  <meta name="description" content="Selected websites, applications and business automations from Axis Web Agency. Filter by category and read the case studies behind each project.">
+  <meta name="theme-color" content="#E9E8E3">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axis Web Agency">
+  <meta property="og:title" content="Portfolio — Axis Web Agency">
+  <meta property="og:description" content="Websites, applications and automations, each built to solve a specific business problem.">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('fonts-ready')},1500);</script>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Axis Web Agency — home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2b3bff"/><path d="M9 24V9M9 24h15" fill="none" stroke="#f2f1ec" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 21c4-1 5.5-4.5 8-7" fill="none" stroke="#f2f1ec" stroke-width="2.2" stroke-linecap="round"/><circle cx="23" cy="12" r="2.6" fill="#f2f1ec"/></svg>
+        <span>Axis</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/portfolio" aria-current="page">Portfolio</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn--accent nav-cta" href="/contact">Start a project <span class="arrow-chip"><svg data-icon="arrow" width="12" height="12"></svg></span></a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu <span class="nav-toggle__bars" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__top">
+      <a class="brand" href="/" aria-label="Axis Web Agency — home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2b3bff"/><path d="M9 24V9M9 24h15" fill="none" stroke="#f2f1ec" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 21c4-1 5.5-4.5 8-7" fill="none" stroke="#f2f1ec" stroke-width="2.2" stroke-linecap="round"/><circle cx="23" cy="12" r="2.6" fill="#f2f1ec"/></svg>
+        <span>Axis</span>
+      </a>
+      <button class="mobile-menu__close" id="menu-close" type="button">Close <svg data-icon="close" width="14" height="14"></svg></button>
+    </div>
+    <nav class="mobile-menu__links" aria-label="Mobile">
+      <a href="/" style="--i:0">Home <small>Start here</small></a>
+      <a href="/services" style="--i:1">Services <small>Websites · Apps · Automation</small></a>
+      <a href="/portfolio" style="--i:2" aria-current="page">Portfolio <small>Selected work</small></a>
+      <a href="/about" style="--i:3">About <small>How we think</small></a>
+      <a href="/contact" style="--i:4">Contact <small>Start a project</small></a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--light" href="/contact">Start a project <span class="arrow-chip"><svg data-icon="arrow" width="12" height="12"></svg></span></a>
+      <a class="btn btn--ghost" href="#" data-wa>WhatsApp us <svg data-icon="whatsapp" width="15" height="15"></svg></a>
+      <p>Websites, applications and automation for businesses that want to move forward.</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero__grid">
+        <h1 class="display page-hero__title" id="page-title" data-reveal>Work that moves businesses forward.</h1>
+        <div class="page-hero__aside" data-reveal style="--d:120ms">
+          <p class="lede">Websites and applications built for real businesses and real users. Filter by category, then open a case study to see what each project does and how it was made.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-page" aria-labelledby="portfolio-title">
+      <div class="container">
+        <h2 class="sr-only" id="portfolio-title">All projects</h2>
+
+        <div class="portfolio-toolbar">
+          <div class="pill-nav" role="group" aria-label="Filter projects by category">
+            <button class="pill-btn" type="button" data-filter="all" aria-pressed="true">All work <span class="pill-btn__count"></span></button>
+            <button class="pill-btn" type="button" data-filter="websites" aria-pressed="false">Websites <span class="pill-btn__count"></span></button>
+            <button class="pill-btn" type="button" data-filter="applications" aria-pressed="false">Applications <span class="pill-btn__count"></span></button>
+            <button class="pill-btn" type="button" data-filter="automations" aria-pressed="false">Automations <span class="pill-btn__count"></span></button>
+          </div>
+          <p class="portfolio-count" data-portfolio-count aria-live="polite"></p>
+        </div>
+
+        <!-- Project cards are rendered from assets/js/data.js (AXIS_PROJECTS) -->
+        <div class="work-grid work-grid--all" data-portfolio-grid></div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title" style="margin-top:0">
+      <div class="container cta-band__grid">
+        <h2 class="display cta-band__title" id="cta-title" data-reveal>Your project could be next.</h2>
+        <div class="cta-band__aside" data-reveal style="--d:120ms">
+          <p>Tell us what you are trying to achieve. We will reply with honest advice on whether we can help, what it would take and what it would cost.</p>
+          <div class="cta-band__actions">
+            <a class="btn btn--light" href="/contact">Start a project <span class="arrow-chip"><svg data-icon="arrow" width="12" height="12"></svg></span></a>
+            <a class="btn btn--ghost" href="#" data-wa>Message on WhatsApp <svg data-icon="whatsapp" width="15" height="15"></svg></a>
+          </div>
+          <p class="cta-band__direct">Prefer email? <a href="mailto:hello@axiswebagency.example" data-config-email-link data-config-email>hello@axiswebagency.example</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand" href="/" aria-label="Axis Web Agency — home">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2b3bff"/><path d="M9 24V9M9 24h15" fill="none" stroke="#f2f1ec" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 21c4-1 5.5-4.5 8-7" fill="none" stroke="#f2f1ec" stroke-width="2.2" stroke-linecap="round"/><circle cx="23" cy="12" r="2.6" fill="#f2f1ec"/></svg>
+            <span>Axis</span>
+          </a>
+          <p>We build websites, applications and automations that move businesses forward — and stay easy to run.</p>
+          <a class="btn btn--light" href="/contact">Start a project <span class="arrow-chip"><svg data-icon="arrow" width="12" height="12"></svg></span></a>
+        </div>
+        <div class="site-footer__col">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="/services#websites">Website development</a></li>
+            <li><a href="/services#applications">Application development</a></li>
+            <li><a href="/services#automation">Business automation</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:hello@axiswebagency.example" data-config-email-link data-config-email>hello@axiswebagency.example</a></li>
+            <li><a href="#" data-wa>WhatsApp</a></li>
+          </ul>
+          <h2>Follow</h2>
+          <ul class="social-list" data-socials></ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© <span data-year>2026</span> Axis Web Agency. All rights reserved.</span>
+        <span>Websites · Applications · Business automation</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/data.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/work.js" defer></script>
+</body>
+</html>
