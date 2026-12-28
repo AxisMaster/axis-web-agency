@@ -266,7 +266,7 @@ All buttons: pill radius, minimum height `46px`, inline-flex, gap `12px`, paddin
 - **Chips:** pill, `1px` border; `.chip--outline` for service/category, `.chip--cobalt` for emphasis, `.chip--placeholder` for demo content.
 - **Category badge on cards:** `rgba(17, 18, 20, 0.86)` pill, paper text, backdrop blur, bottom-right over the screenshot.
 - **Filter buttons (`.pill-btn`):** pill group on light, count badge in a small circle, active state ink fill with paper text.
-- **Placeholder tag (`.placeholder-tag`):** small uppercase outlined pill appended to demo emails and social links. Cobalt on light, `--cobalt-soft` on dark. Placeholder links never navigate.
+- **Placeholder tag (`.placeholder-tag`):** reserved for explicitly marked sample content. Do not append it to the email or social labels; placeholder social links remain visible but inert.
 
 ### 7.4 Cards
 
@@ -281,13 +281,13 @@ All buttons: pill radius, minimum height `46px`, inline-flex, gap `12px`, paddin
 - Focus state uses the global cobalt focus ring.
 - Submit button is cobalt and shows a loading label while sending.
 - Errors are announced in `[data-form-status]` with `role="status"`/`aria-live`; success replaces the form state with a clear confirmation.
-- The contact page includes a `.placeholder-note` listing the details still to replace.
+- Keep the configured email and social labels visible on the contact page; do not show a placeholder badge or contact placeholder note there.
 
 ### 7.6 Footer
 
 - Background `--ink-2`, text `--on-ink`.
 - Four columns: brand statement + "Start a project" button; Pages; Services; Contact + Follow.
-- Social links are pill buttons; placeholder links carry a visible "Placeholder" tag and are disabled.
+- Social links are pill buttons; placeholder URLs are disabled without a visible "Placeholder" tag.
 - Bottom bar: copyright and "Websites · Applications · Business automation".
 
 ---
@@ -341,7 +341,7 @@ Motion is choreographed, short and purposeful. It never blocks reading, and all 
 - **Plain and specific.** Say what something is, who it is for and what happens next. Avoid buzzwords, filler superlatives and "revolutionary" language.
 - **Honest proof.** Never invent clients, statistics, testimonials, awards or results. Portfolio case studies describe only what is visible and verifiable in the live project.
 - **Show the trade-offs.** Service sections separate *what is included*, *optional add-ons* and *recurring costs*.
-- **Labels do real work.** Demo values are explicitly marked **Placeholder** in the interface; nothing should look live when it is not.
+- **Labels do real work.** Demo project content is explicitly marked **Placeholder** in the interface. Contact email and social labels remain visible without placeholder badges; social links with placeholder URLs are inert.
 - **Headline pattern:** a short point of view followed by a concrete promise — *"Built to move your business forward."*, *"Three axes. One direction."*, *"Work that moves businesses forward."*
 - **Microcopy:** British spelling, second person ("you"), warm but efficient. Use the em dash sparingly for asides.
 
@@ -356,7 +356,7 @@ Motion is choreographed, short and purposeful. It never blocks reading, and all 
 - Tap targets are at least `44px`; the mobile menu is keyboard-trapped and `Escape` closes it.
 - Decorative SVGs are `aria-hidden="true"`; icon-only controls carry text labels or `aria-label`.
 - Motion respects `prefers-reduced-motion`.
-- Colour is never the only carrier of meaning: active filters also use `aria-pressed`, placeholders carry a text tag, errors carry text.
+- Colour is never the only carrier of meaning: active filters also use `aria-pressed`, placeholder project content carries a text label, errors carry text.
 
 ---
 
@@ -376,8 +376,8 @@ Motion is choreographed, short and purposeful. It never blocks reading, and all 
 ### Current contact configuration
 
 - **WhatsApp:** `+91 74087 75410` → `wa.me/917408775410`
-- **Email:** `hello@axiswebagency.example` — *placeholder, labelled in the UI*
-- **Socials:** Instagram, LinkedIn, X — *placeholder links, labelled in the UI*
+- **Email:** `hello@axiswebagency.example` — demo address shown without a placeholder badge or note
+- **Socials:** Instagram, LinkedIn, X — labels remain visible; placeholder URLs are inert and have no badge
 - **Contact form:** posts to `/api/contact`, stored in the Worker's D1 `DB` binding; optional forwarding via `CONTACT_WEBHOOK_URL`
 
 ---
@@ -390,6 +390,7 @@ Motion is choreographed, short and purposeful. It never blocks reading, and all 
 | Set display copy in Archivo, sentence case, tight tracking | Use Archivo for body copy or switch to a decorative serif |
 | Use pill buttons and chips with `999px` radius | Mix square and rounded button styles |
 | Let screenshots sit in rounded, hairline-bordered frames | Drop raw rectangular images onto the page or use external runtime image URLs |
-| Label demo details as **Placeholder** | Present sample emails, social links or projects as real |
+| Mark placeholder project content in the interface | Present sample project details as real |
+| Keep placeholder social URLs inert without labelling the contact links | Add Placeholder badges or a contact placeholder note |
 | Keep sections generous and alternate paper/ink sheets | Cram more than one idea into a section |
 | Respect reduced motion | Add autoplaying loops, parallax that hurts reading, or motion that can't be paused |
