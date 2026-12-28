@@ -21,7 +21,7 @@
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('fonts-ready')},1500);</script>
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=seo-review-20261228">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,12 +89,12 @@
             <div class="form-row">
               <div class="field">
                 <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma…" required>
                 <p class="field__error" id="name-error"></p>
               </div>
               <div class="field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="e.g. name@company.com…" required>
                 <p class="field__error" id="email-error"></p>
               </div>
             </div>
@@ -102,16 +102,15 @@
             <div class="form-row">
               <div class="field">
                 <label for="company">Business name <span class="optional">(optional)</span></label>
-                <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or brand">
+                <input id="company" name="company" type="text" autocomplete="organization" placeholder="e.g. Acme Studio…">
               </div>
               <div class="field">
                 <label for="budget">Budget <span class="optional">(optional)</span></label>
                 <select id="budget" name="budget">
                   <option value="">Not sure yet</option>
-                  <option value="Under $1,000">Under $1,000</option>
-                  <option value="$1,000–$5,000">$1,000–$5,000</option>
-                  <option value="$5,000–$15,000">$5,000–$15,000</option>
-                  <option value="$15,000+">$15,000+</option>
+                  <option value="₹20,000–₹40,000">₹20,000–₹40,000</option>
+                  <option value="₹40,000–₹70,000">₹40,000–₹70,000</option>
+                  <option value="₹70,000–₹1,00,000">₹70,000–₹1,00,000</option>
                   <option value="Prefer to discuss">Prefer to discuss</option>
                 </select>
               </div>
@@ -131,7 +130,7 @@
 
             <div class="field">
               <label for="message">Project description</label>
-              <textarea id="message" name="message" rows="6" placeholder="What are you trying to build or improve? Share any deadlines, existing tools or links that might help." required aria-describedby="message-hint"></textarea>
+              <textarea id="message" name="message" rows="6" placeholder="e.g. I need a new site for my shop…" required aria-describedby="message-hint"></textarea>
               <p class="field__hint" id="message-hint">A few sentences is plenty. The more you tell us about the problem, the more useful our first reply will be.</p>
               <p class="field__error" id="message-error"></p>
             </div>

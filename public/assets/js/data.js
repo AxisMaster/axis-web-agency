@@ -221,6 +221,8 @@ window.AXIS_PROJECTS = [
       'A multi-page website for Baukoyo Contractors Private Limited, presenting industrial manpower supply and recruitment services to two audiences: workers looking for work and employers looking to hire.',
     tech: ['HTML, CSS & JavaScript', 'Multi-page site', 'Registration form'],
     cover: '/assets/img/work/baukoyo-contractors.jpg',
+    coverWidth: 2880,
+    coverHeight: 1800,
     coverAlt:
       'Baukoyo Contractors homepage with an industrial hero, a Register for Work button and a Hire Talent button.',
     liveUrl: 'https://www.baukoyocontractors.in/',
@@ -256,6 +258,8 @@ window.AXIS_PROJECTS = [
       'A single-page website for Dream Designers, an interior design studio in Mumbai. It presents residential, commercial and turnkey services alongside a project gallery, the studio’s design process, client stories and a consultation enquiry form.',
     tech: ['HTML, CSS & JavaScript', 'Responsive gallery', 'Enquiry form'],
     cover: '/assets/img/work/dream-designers.jpg',
+    coverWidth: 2880,
+    coverHeight: 1800,
     coverAlt:
       'Dream Designers homepage showing a full-screen interior, a serif headline and a Get Free Consultation button.',
     liveUrl: 'https://dreamdesigners.vercel.app/',
@@ -292,6 +296,8 @@ window.AXIS_PROJECTS = [
       'A personal website for Shayan Ahmed, a law student and technology enthusiast working at the intersection of law, privacy and digital infrastructure. The site brings together his featured work, writing and background in a spare, dark layout.',
     tech: ['Next.js', 'React', 'Blog & case studies'],
     cover: '/assets/img/work/shayan-portfolio.jpg',
+    coverWidth: 2880,
+    coverHeight: 1800,
     coverAlt:
       'Shayan Ahmed portfolio homepage with a dark background, serif name and an illustrated portrait inside a white ring.',
     liveUrl: 'https://shayanlex.vercel.app/',
@@ -301,7 +307,6 @@ window.AXIS_PROJECTS = [
       'Shayan Ahmed’s portfolio introduces his work across law, privacy and digital infrastructure. It is deliberately restrained: a black canvas, a serif wordmark, one large portrait and direct routes into featured work, writing and contact.',
     problem: [
       'Present a cross-disciplinary profile — law student and technology builder — in a way that feels personal and credible.',
-      'Give AMU Campus Hub a full case study covering the problem, role, solution, timeline and tools.',
       'Create a home for regular writing without burying the work.',
     ],
     solution:
@@ -327,6 +332,8 @@ window.AXIS_PROJECTS = [
       'AMU Campus Hub is a centralised student platform for Aligarh Muslim University. The app brings events, notices, academic resources and campus services into one place, with a dark, mobile-first interface and AMU green as its accent.',
     tech: ['Next.js', 'React', 'Supabase', 'Tailwind CSS'],
     cover: '/assets/img/work/amu-campus-hub.jpg',
+    coverWidth: 2880,
+    coverHeight: 1800,
     coverAlt:
       'AMU Campus Hub Past Events archive showing an event card, category filters and bottom navigation.',
     liveUrl: 'https://amu-campus-hub.vercel.app/',
