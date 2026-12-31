@@ -13,25 +13,10 @@
   <url>
     <loc>https://axiswebagency.vercel.app/portfolio</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://axiswebagency.vercel.app/work/baukoyo-contractors</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://axiswebagency.vercel.app/work/dream-designers</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://axiswebagency.vercel.app/work/shayan-ahmed-portfolio</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://axiswebagency.vercel.app/work/amu-campus-hub</loc>
+    <loc>https://axiswebagency.vercel.app/work/harbourline-immigration</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -43,6 +28,6 @@
   <url>
     <loc>https://axiswebagency.vercel.app/contact</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
 </urlset>

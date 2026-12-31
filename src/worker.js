@@ -1,12 +1,13 @@
 /**
- * Axis Web Agency — Worker
+ * Axis Web Agency — Cloudflare Worker
  *
  * 1. Serves the static multi-page site from /public.
- * 2. Rewrites clean URLs (/services -> /services.html) and case-study URLs
- *    (/work/<slug> -> /work.html, where the page reads the slug from the URL).
+ * 2. Resolves clean URLs (/services -> /services.html, /privacy -> /privacy.html,
+ *    /demo/immigration-firm -> /demo/immigration-firm.html) and static case-study
+ *    pages (/work/<slug>.html) before falling back to /work.html.
  * 3. Handles POST /api/contact: validates the enquiry, stores it in D1 and,
  *    when CONTACT_WEBHOOK_URL is configured, forwards it (Formspree, Make,
- *    Zapier, a CRM endpoint, etc.).
+ *    Zapier, etc.).
  */
 
 const JSON_HEADERS = {
@@ -27,6 +28,8 @@ async function ensureSchema(db) {
         name TEXT NOT NULL,
         email TEXT NOT NULL,
         company TEXT,
+        practice_type TEXT,
+        website_url TEXT,
         service TEXT NOT NULL,
         budget TEXT,
         message TEXT NOT NULL,
@@ -35,13 +38,38 @@ async function ensureSchema(db) {
       )`
     )
     .run();
+
+  // Safely upgrade tables created before practice_type / website_url existed.
+  for (const col of ['practice_type TEXT', 'website_url TEXT']) {
+    try {
+      await db.prepare(`ALTER TABLE contact_submissions ADD COLUMN ${col}`).run();
+    } catch {
+      // Column already exists.
+    }
+  }
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const ALLOWED_PRACTICE_TYPES = new Set([
+  '',
+  'us-lawyer',
+  'ca-lawyer',
+  'rcic',
+  'other',
+]);
+
 function clean(value, max) {
   if (typeof value !== 'string') return '';
   return value.replace(/\u0000/g, '').trim().slice(0, max);
+}
+
+function cleanUrl(value, max) {
+  const raw = clean(value, max);
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return raw;
+  if (/^[^\s/]+\.[^\s/]+/.test(raw)) return 'https://' + raw;
+  return raw;
 }
 
 async function handleContact(request, env) {
@@ -52,19 +80,28 @@ async function handleContact(request, env) {
     return json({ ok: false, error: 'Send the enquiry as JSON.' }, 400);
   }
 
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return json({ ok: false, error: 'Send the enquiry as JSON.' }, 400);
+  }
+
   const name = clean(data.name, 120);
   const email = clean(data.email, 200);
   const company = clean(data.company, 160);
-  const service = clean(data.service, 80);
-  const budget = clean(data.budget, 80);
+  const practiceType = clean(data.practiceType, 80);
+  const websiteUrl = cleanUrl(data.websiteUrl, 300);
+  const service = clean(data.service, 80) || 'starter-site';
   const message = clean(data.message, 4000);
   const pageSource = clean(data.pageSource, 300);
 
   const errors = {};
   if (name.length < 2) errors.name = 'Please enter your name.';
   if (!EMAIL_RE.test(email)) errors.email = 'Please enter a valid email address.';
-  if (!service) errors.service = 'Please choose the service you need.';
-  if (message.length < 10) errors.message = 'Tell us a little more about the project (at least 10 characters).';
+  if (!ALLOWED_PRACTICE_TYPES.has(practiceType)) {
+    errors.practiceType = 'Please choose a valid practice type.';
+  }
+  if (message.length < 10) {
+    errors.message = 'Please share a brief note about your website or call availability (at least 10 characters).';
+  }
 
   if (Object.keys(errors).length) {
     return json({ ok: false, errors }, 422);
@@ -74,8 +111,9 @@ async function handleContact(request, env) {
     name,
     email,
     company: company || null,
+    practiceType: practiceType || null,
+    websiteUrl: websiteUrl || null,
     service,
-    budget: budget || null,
     message,
     pageSource: pageSource || null,
   };
@@ -85,10 +123,21 @@ async function handleContact(request, env) {
     try {
       await ensureSchema(env.DB);
       await env.DB.prepare(
-        `INSERT INTO contact_submissions (created_at, name, email, company, service, budget, message, page_source)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO contact_submissions (created_at, name, email, company, practice_type, website_url, service, budget, message, page_source)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
-        .bind(new Date().toISOString(), name, email, record.company, service, record.budget, message, record.pageSource)
+        .bind(
+          new Date().toISOString(),
+          name,
+          email,
+          record.company,
+          record.practiceType,
+          record.websiteUrl,
+          service,
+          null,
+          message,
+          record.pageSource
+        )
         .run();
       stored = true;
     } catch (err) {
@@ -96,7 +145,6 @@ async function handleContact(request, env) {
     }
   }
 
-  // Optional forwarding to an external form/CRM endpoint.
   let forwarded = false;
   if (env.CONTACT_WEBHOOK_URL) {
     try {
@@ -117,13 +165,16 @@ async function handleContact(request, env) {
       {
         ok: false,
         error:
-          'Your message could not be saved just now. Please try again, or reach us on WhatsApp or by email.',
+          'Your request could not be delivered just now. Please try again, or reach Axis Web Agency on WhatsApp or by email.',
       },
       503
     );
   }
 
-  return json({ ok: true, message: 'Thanks — your enquiry has been received. We will reply by email.' });
+  return json({
+    ok: true,
+    message: 'Thanks — your request has been received. Axis Web Agency will reply by email, usually within one business day.',
+  });
 }
 
 const asset = (path, init) => new Request(new URL(path, 'https://assets.local'), init);
@@ -164,16 +215,18 @@ export default {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
 
-    // Case-study pages: one reusable template, any /work/<slug> URL.
+    // Redirect /work -> /portfolio; serve static /work/<slug>.html first when present.
     if (pathname === '/work' || pathname === '/work/') {
       return Response.redirect(new URL('/portfolio', url).toString(), 308);
     }
     if (pathname.startsWith('/work/')) {
+      const staticCase = await serveAsset(env, request, `${pathname.replace(/\/+$/, '')}.html`, 200);
+      if (staticCase) return staticCase;
       const template = await serveAsset(env, request, '/work.html', 200);
       if (template) return template;
     }
 
-    // Clean URLs: /services -> /services.html
+    // Clean URLs: /services -> /services.html, /demo/immigration-firm -> /demo/immigration-firm.html
     const hasExtension = /\.[a-z0-9]+$/i.test(pathname);
     const candidates = [];
     if (pathname === '/') candidates.push('/index.html');
@@ -184,7 +237,6 @@ export default {
     for (const candidate of candidates) {
       const res = await serveAsset(env, request, candidate, 200);
       if (res) {
-        // Long-cache hashed/static assets; pages stay fresh.
         if (candidate.startsWith('/assets/')) {
           res.headers.set('cache-control', 'public, max-age=86400');
         }

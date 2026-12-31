@@ -301,7 +301,6 @@ All buttons: pill radius, minimum height `46px`, inline-flex, gap `12px`, paddin
 - **Project covers:** real, locally stored screenshots in `public/assets/img/work/`:
   - `baukoyo-contractors.jpg`
   - `dream-designers.jpg`
-  - `shayan-portfolio.jpg`
   - `amu-campus-hub.jpg`
   
   Screenshots are `2880 × 1800` (16:10 at 2×), JPEG quality ~82, displayed with `object-fit: cover` in 16:10 cards and 16:8 case-study covers. No external image URLs are used at runtime.

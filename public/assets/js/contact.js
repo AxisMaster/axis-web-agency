@@ -1,4 +1,4 @@
-/* Axis Web Agency — contact form (validation + real submission endpoint) */
+/* Axis Web Agency — call request / contact form (validation + submission + fallback) */
 (function () {
   'use strict';
 
@@ -10,29 +10,26 @@
   var waFallback = form.querySelector('[data-wa-fallback]');
   var submitBtn = form.querySelector('[data-submit]');
   var submitLabel = form.querySelector('[data-submit-label]');
-  var defaultLabel = submitLabel ? submitLabel.textContent : 'Send enquiry';
+  var defaultLabel = submitLabel ? submitLabel.textContent : 'Request a free 15-minute call';
   var endpoint = cfg.contactEndpoint || '/api/contact';
   var busy = false;
 
-  // Service from data -> select option value
-  var SERVICE_MAP = {
-    websites: 'websites',
-    applications: 'applications',
-    automation: 'automation',
-    automations: 'automation',
+  var PRACTICE_LABELS = {
+    'us-lawyer': 'US immigration lawyer',
+    'ca-lawyer': 'Canadian immigration lawyer',
+    rcic: 'Licensed immigration consultant (RCIC)',
+    other: 'Other',
   };
 
-  // Pre-select the service when arriving from a service CTA (?service=websites).
-  try {
-    var params = new URLSearchParams(window.location.search);
-    var wanted = SERVICE_MAP[params.get('service') || ''];
-    var select = form.querySelector('#service');
-    if (wanted && select) {
-      select.value = wanted;
-      if (select.value !== wanted) select.value = 'not-sure';
-    }
-  } catch (err) {
-    /* no-op */
+  function esc(value) {
+    return window.AXIS && window.AXIS.esc
+      ? window.AXIS.esc(value)
+      : String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
   }
 
   function fieldWrap(input) {
@@ -45,10 +42,14 @@
     wrap.classList.toggle('has-error', Boolean(message));
     input.setAttribute('aria-invalid', message ? 'true' : 'false');
     if (errorEl) errorEl.textContent = message || '';
-    if (message) {
+    if (message && errorEl && errorEl.id) {
       input.setAttribute('aria-describedby', errorEl.id);
     } else if (errorEl && errorEl.id) {
-      input.removeAttribute('aria-describedby');
+      if (input.name === 'message') {
+        input.setAttribute('aria-describedby', 'message-hint sensitive-warning');
+      } else {
+        input.removeAttribute('aria-describedby');
+      }
     }
   }
   function clearErrors() {
@@ -61,36 +62,30 @@
     });
   }
 
-  // WhatsApp fallback: if the form cannot be delivered, the visitor can send
-  // the same details to us on WhatsApp in one tap (pre-filled message).
-  var SERVICE_LABELS = {
-    websites: 'Website development',
-    applications: 'Application development',
-    automation: 'Business automation',
-    'not-sure': 'Not sure yet',
-  };
   function waFallbackUrl() {
     function val(key) {
       var el = form.elements[key];
       return el ? String(el.value || '').trim() : '';
     }
-    var service = val('service');
     var company = val('company');
-    var budget = val('budget');
+    var practiceType = val('practiceType');
+    var websiteUrl = val('websiteUrl');
     var lines = [
-      'Hi Axis, I tried the enquiry form on your website but it did not send.',
+      'Hi Axis, I tried requesting a 15-minute call on your website but the form did not send.',
       '',
       'Name: ' + val('name'),
       'Email: ' + val('email'),
     ];
-    if (company) lines.push('Business: ' + company);
-    if (service) lines.push('Service: ' + (SERVICE_LABELS[service] || service));
-    if (budget) lines.push('Budget: ' + budget);
-    lines.push('', 'Project: ' + val('message'));
+    if (company) lines.push('Firm: ' + company);
+    if (practiceType) lines.push('Practice type: ' + (PRACTICE_LABELS[practiceType] || practiceType));
+    if (websiteUrl) lines.push('Current site: ' + websiteUrl);
+    lines.push('', 'Note: ' + val('message'));
     return window.AXIS.waUrl(lines.join('\n'));
   }
   function refreshWaFallback() {
-    if (waFallback) waFallback.href = waFallbackUrl();
+    if (waFallback && window.AXIS && window.AXIS.waUrl) {
+      waFallback.href = waFallbackUrl();
+    }
   }
   if (waFallback) {
     waFallback.setAttribute('target', '_blank');
@@ -107,13 +102,17 @@
     statusEl.hidden = false;
     statusEl.className = 'form-status is-' + kind;
     statusEl.setAttribute('role', kind === 'error' ? 'alert' : 'status');
-    statusEl.innerHTML =
-      '<strong>' + title + '</strong>' +
-      body +
-      (kind === 'error'
-        ? ' You can also <a href="' + window.AXIS.waUrl() + '" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> or email <a href="mailto:' +
-          String(cfg.email || '').replace(/"/g, '&quot;') + '">' + String(cfg.email || '').replace(/</g, '&lt;') + '</a>.'
-        : '');
+    var fallbackLinks =
+      kind === 'error'
+        ? ' You can also <a href="' +
+          esc(window.AXIS.waUrl()) +
+          '" target="_blank" rel="noopener noreferrer">message Axis on WhatsApp</a> or email <a href="mailto:' +
+          esc(cfg.email || 'axiswebagency@gmail.com') +
+          '">' +
+          esc(cfg.email || 'axiswebagency@gmail.com') +
+          '</a>.'
+        : '';
+    statusEl.innerHTML = '<strong>' + title + '</strong> ' + body + fallbackLinks;
   }
   function hideStatus() {
     if (waFallback) {
@@ -130,7 +129,6 @@
   function validate() {
     var name = form.elements.name;
     var email = form.elements.email;
-    var service = form.elements.service;
     var message = form.elements.message;
     var errors = [];
     var firstInvalid = null;
@@ -146,19 +144,17 @@
 
     var emailValue = email.value.trim();
     if (!emailValue) fail(email, 'Please enter your email address.');
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue)) fail(email, 'That email address does not look right. Check for typos.');
-    else setError(email, '');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue)) {
+      fail(email, 'That email address does not look right. Please check for typos.');
+    } else setError(email, '');
 
-    if (!service.value) fail(service, 'Please choose the service you are interested in.');
-    else setError(service, '');
-
-    if (message.value.trim().length < 10) fail(message, 'Tell us a little more about the project (at least 10 characters).');
-    else setError(message, '');
+    if (message.value.trim().length < 10) {
+      fail(message, 'Please share a brief note about your website or call availability (at least 10 characters).');
+    } else setError(message, '');
 
     return { ok: errors.length === 0, firstInvalid: firstInvalid };
   }
 
-  // Clear an individual error as soon as the visitor fixes it.
   form.addEventListener('input', function (e) {
     if (waFallback && waFallback.style.display !== 'none') refreshWaFallback();
     var input = e.target;
@@ -186,8 +182,9 @@
       name: form.elements.name.value.trim(),
       email: form.elements.email.value.trim(),
       company: form.elements.company ? form.elements.company.value.trim() : '',
-      service: form.elements.service.value,
-      budget: form.elements.budget ? form.elements.budget.value : '',
+      practiceType: form.elements.practiceType ? form.elements.practiceType.value : '',
+      websiteUrl: form.elements.websiteUrl ? form.elements.websiteUrl.value.trim() : '',
+      service: 'starter-site',
       message: form.elements.message.value.trim(),
       pageSource: window.location.pathname + window.location.search,
     };
@@ -222,8 +219,11 @@
           clearErrors();
           showStatus(
             'success',
-            'Thanks, ' + window.AXIS.esc(first) + ' — your enquiry is in.',
-            'We will reply by email at the address you gave, usually within one working day. If it is urgent, WhatsApp is the fastest way to reach us.'
+            'Thanks, ' + esc(first) + ' — your request is in.',
+            esc(
+              result.payload.message ||
+                'Axis Web Agency will reply by email, usually within one business day, with times for your free 15-minute call.'
+            )
           );
           if (statusEl) statusEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         } else if (result.payload && result.payload.errors) {
@@ -232,17 +232,19 @@
           });
           var firstKey = Object.keys(result.payload.errors)[0];
           if (firstKey && form.elements[firstKey]) form.elements[firstKey].focus();
-          showStatus('error', 'Please check the highlighted fields', '');
+          showStatus('error', 'Please check the highlighted fields.', '');
         } else {
-          var msg = (result.payload && result.payload.error) || 'Something went wrong while sending your enquiry. Please try again.';
-          showStatus('error', 'Your enquiry was not sent', window.AXIS.esc(msg) + '.');
+          var msg =
+            (result.payload && result.payload.error) ||
+            'Something went wrong while sending your request. Please try again.';
+          showStatus('error', 'Your request was not sent.', esc(msg));
         }
       })
       .catch(function () {
         showStatus(
           'error',
-          'Your enquiry was not sent',
-          'The connection dropped before we could save your message. Check your internet connection and try again.'
+          'Your request was not sent.',
+          'The connection dropped before your request could be delivered. Check your connection and try again.'
         );
       })
       .then(function () {

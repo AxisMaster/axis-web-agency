@@ -1,60 +1,35 @@
-# Axis Web Agency — Website
+# Axis Web Agency
 
-Multi-page marketing site for **Axis Web Agency** (website development, application development, business automation).
+Static multi-page website for **Axis Web Agency**, focused on **$600 USD fixed-price websites for US and Canadian immigration lawyers and licensed immigration consultants**.
 
-Built with plain HTML, CSS and JavaScript — no build step — plus two small serverless endpoints for the contact form.
+## Stack
 
-## Pages
+- Static HTML, CSS, and vanilla JavaScript under `public/` (no build step, no framework)
+- Self-hosted fonts (`Archivo` and `Instrument Sans` in `public/assets/fonts/`)
+- Vercel deployment via `vercel.json` + serverless functions (`api/contact.js`, `api/health.js`)
+- Cloudflare Worker alternative via `wrangler.jsonc` + `src/worker.js` (with optional D1 binding `DB`)
 
-| URL | File |
-| --- | --- |
-| `/` | `public/index.html` |
-| `/services` | `public/services.html` |
-| `/portfolio` | `public/portfolio.html` |
-| `/work/<slug>` | `public/work.html` (one reusable case-study template) |
-| `/about` | `public/about.html` |
-| `/contact` | `public/contact.html` |
-| anything else | `public/404.html` |
+## Key pages
 
-Portfolio projects and case studies, services, process and "Why Axis" copy are rendered from `public/assets/js/data.js`.
+- `/` — Home (hero, The Axis Starter Site offer, included/excluded, process, demo, About Axis, FAQ)
+- `/services` — Starter Site scope and terms
+- `/portfolio` and `/work/harbourline-immigration` — Fictional demo (`Demo — not a client`)
+- `/demo/immigration-firm` — Mobile-first fictional cross-border US & Canada immigration firm demo (`noindex`)
+- `/about` — Independent operator background (web developer & law student in India, not a lawyer)
+- `/contact` — Free 15-minute call request form (no sensitive case details/documents), email, WhatsApp
+- `/privacy` and `/terms` — Draft policies for owner review (`noindex`)
 
-## Project layout
+## Contact form delivery
 
+The form posts JSON to `POST /api/contact`. On Vercel, set the `CONTACT_WEBHOOK_URL` environment variable (e.g. Formspree, Make, or Zapier). Without it, `/api/contact` returns HTTP `503` and the form shows a WhatsApp and email fallback.
+
+## Local checks
+
+```powershell
+node --check public/assets/js/config.js
+node --check public/assets/js/main.js
+node --check public/assets/js/contact.js
+node --check public/assets/js/demo.js
+node --check api/contact.js
+node --check src/worker.js
 ```
-public/            Static site (HTML, CSS, JS, fonts, images)
-  assets/js/       config.js, data.js, main.js, work.js, services.js, contact.js
-  assets/css/      styles.css (design tokens at the top)
-  assets/img/      favicon + project screenshots
-api/               Vercel Functions: /api/contact, /api/health
-src/worker.js      Cloudflare Worker equivalent (static routing + contact API)
-vercel.json        Vercel routing (clean URLs, /work/<slug>, headers)
-wrangler.jsonc     Cloudflare Worker config (assets + D1 binding DB)
-DESIGN.md          Brand and design system reference
-```
-
-## Editing content
-
-- **Contact details:** `public/assets/js/config.js`. WhatsApp (`+91 74087 75410`), email (`axiswebagency@gmail.com`), Instagram, and LinkedIn are live. X stays visible and inert without a badge until its URL is added (`socials[].placeholder: false`).
-- **Services and projects:** `public/assets/js/data.js`. Project screenshots live in `public/assets/img/work/` (2880×1800 JPEG).
-- **Colours, type and components:** `public/assets/css/styles.css` and `DESIGN.md`.
-
-## Deploying
-
-### Vercel
-
-Import this repository in Vercel — no framework preset or build command is needed (`vercel.json` serves `public/` and routes `/work/<slug>` to the case-study template).
-
-The contact form posts to `/api/contact` (`api/contact.js`). Vercel has no database binding, so enquiries are forwarded to the URL in the **`CONTACT_WEBHOOK_URL`** environment variable (for example a Formspree, Make, Zapier or CRM endpoint). Add it under *Project Settings → Environment Variables* and redeploy. Until it is set, the form shows an error and points visitors to WhatsApp.
-
-### Cloudflare Workers (optional)
-
-`wrangler.jsonc` serves `public/` through `src/worker.js`, which also handles the contact form, stores enquiries in the D1 database bound as `DB` (table `contact_submissions`), and optionally forwards them to `CONTACT_WEBHOOK_URL`.
-
-## Local preview
-
-There is no build step. To preview with clean URLs and the contact API working, run `npx vercel dev` from the repository root. Opening `public/index.html` directly also works for most pages.
-
-## Notes
-
-- No external image or font URLs are used at runtime; fonts and screenshots are stored in the repository.
-- Keep `vercel.json`, `api/contact.js` and `src/worker.js` in sync when changing routes or form validation.
