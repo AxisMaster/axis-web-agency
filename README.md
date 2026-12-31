@@ -34,7 +34,7 @@ DESIGN.md          Brand and design system reference
 
 ## Editing content
 
-- **Contact details:** `public/assets/js/config.js`. WhatsApp is live (`+91 74087 75410`); the email address and social links are still **placeholders**, labelled in the UI. Replace them there and set `emailIsPlaceholder` / `socials[].placeholder` to `false`.
+- **Contact details:** `public/assets/js/config.js`. WhatsApp (`+91 74087 75410`), email (`axiswebagency@gmail.com`), Instagram, and LinkedIn are live. X stays visible and inert without a badge until its URL is added (`socials[].placeholder: false`).
 - **Services and projects:** `public/assets/js/data.js`. Project screenshots live in `public/assets/img/work/` (2880×1800 JPEG).
 - **Colours, type and components:** `public/assets/css/styles.css` and `DESIGN.md`.
 

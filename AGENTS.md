@@ -6,7 +6,7 @@ Axis Web Agency marketing site — static multi-page HTML/CSS/JS served by a Clo
 
 - **Agency details** (WhatsApp, email, socials, contact endpoint): `public/assets/js/config.js`.
   - WhatsApp is live: `+91 74087 75410` (`917408775410`).
-  - Email and social links are deliberately still placeholders, labelled **Placeholder** in the UI via `emailIsPlaceholder` / `socials[].placeholder`. Replace them in `config.js`; keep `showPlaceholderNote` until they are real.
+  - Email (`axiswebagency@gmail.com`), Instagram, and LinkedIn are live. X is still a placeholder — keep its label visible and inert without adding a **Placeholder** badge or contact placeholder note until the URL is real.
 - **Editable content** (services, portfolio projects and case studies, Why Axis, process): `public/assets/js/data.js`.
   - Projects live in `AXIS_PROJECTS`. Each needs `slug`, `title`, `category` (`websites` / `applications` / `automations`), `summary`, `description`, `tech`, `cover`, `coverAlt`, `liveUrl`, `client`, `status`, `overview`, `problem`, `solution`, `features`, `screenshots`.
   - New project covers go in `public/assets/img/work/`. Real project screenshots are `2880×1800` JPEG (16:10). Do not use remote image URLs at runtime.

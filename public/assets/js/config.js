@@ -2,7 +2,7 @@
  * Axis Web Agency — site configuration.
  *
  * Everything that needs real agency details lives in this one file.
- * Items marked PLACEHOLDER are demo values and are labelled in the UI.
+ * Demo values are marked in the comments below and are not labelled in the UI.
  */
 window.AXIS_CONFIG = {
   brand: {
@@ -13,7 +13,7 @@ window.AXIS_CONFIG = {
 
   // Axis WhatsApp number in international format, digits only: +91 74087 75410.
   whatsappNumber: '917408775410',
-  // Human-readable version shown on the contact page.
+  // Human-readable version. Not shown in the UI — only the WhatsApp button is.
   whatsappDisplay: '+91 74087 75410',
   // Prefilled message that opens in WhatsApp. Keep it short and friendly.
   whatsappMessage:
@@ -28,11 +28,11 @@ window.AXIS_CONFIG = {
   // Formspree endpoint) to post there directly instead.
   contactEndpoint: '/api/contact',
 
+  // Replace any remaining placeholder URL and set placeholder: false. Until then
+  // it stays visible but does not navigate anywhere (no label is shown).
   socials: [
     { label: 'Instagram', url: 'https://www.instagram.com/axisweb.agency', placeholder: false },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/axiswebagency', placeholder: false },
+    { label: 'X', url: '#', placeholder: true },
   ],
-
-  // Set to false to hide the note about the remaining email/social placeholders.
-  showPlaceholderNote: false,
 };

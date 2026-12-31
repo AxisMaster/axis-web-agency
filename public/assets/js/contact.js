@@ -7,6 +7,7 @@
   if (!form) return;
 
   var statusEl = form.querySelector('[data-form-status]');
+  var waFallback = form.querySelector('[data-wa-fallback]');
   var submitBtn = form.querySelector('[data-submit]');
   var submitLabel = form.querySelector('[data-submit-label]');
   var defaultLabel = submitLabel ? submitLabel.textContent : 'Send enquiry';
@@ -60,7 +61,48 @@
     });
   }
 
+  // WhatsApp fallback: if the form cannot be delivered, the visitor can send
+  // the same details to us on WhatsApp in one tap (pre-filled message).
+  var SERVICE_LABELS = {
+    websites: 'Website development',
+    applications: 'Application development',
+    automation: 'Business automation',
+    'not-sure': 'Not sure yet',
+  };
+  function waFallbackUrl() {
+    function val(key) {
+      var el = form.elements[key];
+      return el ? String(el.value || '').trim() : '';
+    }
+    var service = val('service');
+    var company = val('company');
+    var budget = val('budget');
+    var lines = [
+      'Hi Axis, I tried the enquiry form on your website but it did not send.',
+      '',
+      'Name: ' + val('name'),
+      'Email: ' + val('email'),
+    ];
+    if (company) lines.push('Business: ' + company);
+    if (service) lines.push('Service: ' + (SERVICE_LABELS[service] || service));
+    if (budget) lines.push('Budget: ' + budget);
+    lines.push('', 'Project: ' + val('message'));
+    return window.AXIS.waUrl(lines.join('\n'));
+  }
+  function refreshWaFallback() {
+    if (waFallback) waFallback.href = waFallbackUrl();
+  }
+  if (waFallback) {
+    waFallback.setAttribute('target', '_blank');
+    waFallback.setAttribute('rel', 'noopener noreferrer');
+    refreshWaFallback();
+  }
+
   function showStatus(kind, title, body) {
+    if (waFallback) {
+      refreshWaFallback();
+      waFallback.style.display = kind === 'error' ? '' : 'none';
+    }
     if (!statusEl) return;
     statusEl.hidden = false;
     statusEl.className = 'form-status is-' + kind;
@@ -74,6 +116,10 @@
         : '');
   }
   function hideStatus() {
+    if (waFallback) {
+      refreshWaFallback();
+      waFallback.style.display = 'none';
+    }
     if (statusEl) {
       statusEl.hidden = true;
       statusEl.innerHTML = '';
@@ -114,11 +160,15 @@
 
   // Clear an individual error as soon as the visitor fixes it.
   form.addEventListener('input', function (e) {
+    if (waFallback && waFallback.style.display !== 'none') refreshWaFallback();
     var input = e.target;
     if (input && input.closest && input.closest('.field') && fieldWrap(input).classList.contains('has-error')) {
       var value = input.value.trim();
       if (value && (input.name !== 'message' || value.length >= 10)) setError(input, '');
     }
+  });
+  form.addEventListener('change', function () {
+    if (waFallback && waFallback.style.display !== 'none') refreshWaFallback();
   });
 
   form.addEventListener('submit', function (e) {
