@@ -7,7 +7,7 @@
     { "source": "/work", "destination": "/portfolio", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/work/:slug", "destination": "/work" }
+    { "source": "/work/:slug", "destination": "/work.html" }
   ],
   "headers": [
     {

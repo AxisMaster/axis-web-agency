@@ -11,17 +11,10 @@
   <meta property="og:site_name" content="Axis Web Agency">
   <meta property="og:title" content="Contact — Axis Web Agency">
   <meta property="og:description" content="Start a project with Axis Web Agency. Send an enquiry, message us on WhatsApp or email.">
-  <meta property="og:url" content="https://axiswebagency.vercel.app/contact">
-  <meta property="og:image" content="https://axiswebagency.vercel.app/assets/img/og-image.png">
-  <meta property="og:image:width" content="2688">
-  <meta property="og:image:height" content="1512">
-  <meta property="og:image:alt" content="Axis Web Agency — websites, applications and automation">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://axiswebagency.vercel.app/contact">
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('fonts-ready')},1500);</script>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=seo-review-20261228">
+  <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,12 +82,12 @@
             <div class="form-row">
               <div class="field">
                 <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma…" required>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
                 <p class="field__error" id="name-error"></p>
               </div>
               <div class="field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="e.g. name@company.com…" required>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
                 <p class="field__error" id="email-error"></p>
               </div>
             </div>
@@ -102,15 +95,16 @@
             <div class="form-row">
               <div class="field">
                 <label for="company">Business name <span class="optional">(optional)</span></label>
-                <input id="company" name="company" type="text" autocomplete="organization" placeholder="e.g. Acme Studio…">
+                <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or brand">
               </div>
               <div class="field">
                 <label for="budget">Budget <span class="optional">(optional)</span></label>
                 <select id="budget" name="budget">
                   <option value="">Not sure yet</option>
-                  <option value="₹20,000–₹40,000">₹20,000–₹40,000</option>
-                  <option value="₹40,000–₹70,000">₹40,000–₹70,000</option>
-                  <option value="₹70,000–₹1,00,000">₹70,000–₹1,00,000</option>
+                  <option value="Under $1,000">Under $1,000</option>
+                  <option value="$1,000–$5,000">$1,000–$5,000</option>
+                  <option value="$5,000–$15,000">$5,000–$15,000</option>
+                  <option value="$15,000+">$15,000+</option>
                   <option value="Prefer to discuss">Prefer to discuss</option>
                 </select>
               </div>
@@ -130,14 +124,13 @@
 
             <div class="field">
               <label for="message">Project description</label>
-              <textarea id="message" name="message" rows="6" placeholder="e.g. I need a new site for my shop…" required aria-describedby="message-hint"></textarea>
+              <textarea id="message" name="message" rows="6" placeholder="What are you trying to build or improve? Share any deadlines, existing tools or links that might help." required aria-describedby="message-hint"></textarea>
               <p class="field__hint" id="message-hint">A few sentences is plenty. The more you tell us about the problem, the more useful our first reply will be.</p>
               <p class="field__error" id="message-error"></p>
             </div>
 
             <div class="form-foot">
               <p>Your details are only used to reply to this enquiry. Optional fields can be left blank.</p>
-              <a class="btn btn--ghost" href="#" data-wa-fallback style="display:none">Send these details on WhatsApp <svg data-icon="whatsapp" width="15" height="15"></svg></a>
               <button class="btn btn--accent" type="submit" data-submit><span data-submit-label>Send enquiry</span> <span class="arrow-chip"><svg data-icon="arrow" width="12" height="12"></svg></span></button>
             </div>
           </form>
@@ -147,12 +140,13 @@
               <h2>WhatsApp is the fastest way to reach us</h2>
               <p>Send a short message about your project and we will reply in the same chat. It is the quickest route for questions, quotes and quick updates.</p>
               <a class="btn btn--light" href="#" data-wa>Message us on WhatsApp <svg data-icon="whatsapp" width="15" height="15"></svg></a>
+              <p class="contact-card__value"><span data-config-whatsapp-display>+91 74087 75410</span></p>
             </div>
 
             <div class="contact-card">
               <h2>Email</h2>
               <p>Prefer email? Write to us with as much detail as you like and we will reply, usually within one working day.</p>
-              <p class="contact-card__value"><a href="mailto:hello@axiswebagency.example" data-config-email-link data-config-email>hello@axiswebagency.example</a></p>
+              <p class="contact-card__value"><a href="mailto:axiswebagency@gmail.com" data-config-email-link data-config-email>axiswebagency@gmail.com</a></p>
             </div>
 
             <div class="contact-card">
@@ -172,6 +166,8 @@
             </div>
           </aside>
         </div>
+
+        <p class="placeholder-note contact-demo-note" data-demo-note><span data-demo-note-text><strong>Still to replace:</strong> the email address and social links below are placeholders. WhatsApp (+91 74087 75410) is live. Update the remaining details in <code>assets/js/config.js</code> before launch.</span></p>
       </div>
     </section>
   </main>
@@ -208,7 +204,7 @@
         <div class="site-footer__col">
           <h2>Contact</h2>
           <ul>
-            <li><a href="mailto:hello@axiswebagency.example" data-config-email-link data-config-email>hello@axiswebagency.example</a></li>
+            <li><a href="mailto:axiswebagency@gmail.com" data-config-email-link data-config-email>axiswebagency@gmail.com</a></li>
             <li><a href="#" data-wa>WhatsApp</a></li>
           </ul>
           <h2>Follow</h2>
@@ -223,7 +219,7 @@
   </footer>
 
   <script src="/assets/js/config.js" defer></script>
-  <script src="/assets/js/main.js?v=6a1e44f" defer></script>
+  <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/contact.js" defer></script>
 </body>
 </html>

@@ -2678,9 +2678,9 @@ main {
 .field textarea:hover {
   border-color: rgba(17, 18, 20, 0.5);
 }
-.field input:focus-visible,
-.field select:focus-visible,
-.field textarea:focus-visible {
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
   outline: none;
   border-color: var(--cobalt);
   background: #fff;

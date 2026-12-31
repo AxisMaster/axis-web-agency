@@ -34,7 +34,7 @@ DESIGN.md          Brand and design system reference
 
 ## Editing content
 
-- **Contact details:** `public/assets/js/config.js`. WhatsApp is live (`+91 74087 75410`); the configured email and social labels remain visible without placeholder badges or a contact note. Placeholder social URLs stay inert until replaced; update the values there and set `socials[].placeholder` to `false`.
+- **Contact details:** `public/assets/js/config.js`. WhatsApp is live (`+91 74087 75410`); the email address and social links are still **placeholders**, labelled in the UI. Replace them there and set `emailIsPlaceholder` / `socials[].placeholder` to `false`.
 - **Services and projects:** `public/assets/js/data.js`. Project screenshots live in `public/assets/img/work/` (2880×1800 JPEG).
 - **Colours, type and components:** `public/assets/css/styles.css` and `DESIGN.md`.
 

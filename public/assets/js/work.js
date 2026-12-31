@@ -15,12 +15,8 @@
       var alt = project.coverAlt || (project.placeholder
         ? 'Placeholder image for ' + project.title
         : 'Screenshot from ' + project.title);
-      var intrinsicSize = project.coverWidth && project.coverHeight
-        ? ' width="' + es(project.coverWidth) + '" height="' + es(project.coverHeight) + '"'
-        : '';
       return (
         '<img class="cover" src="' + es(project.cover) + '" alt="' + es(alt) + '"' +
-        intrinsicSize +
         (eager ? '' : ' loading="lazy"') + ' decoding="async">'
       );
     }
@@ -77,21 +73,12 @@
     var currentFilter = 'all';
 
     // Allow /portfolio?category=websites deep links.
-    function filterFromURL() {
+    try {
       var requested = new URLSearchParams(window.location.search).get('category');
-      return requested && CATEGORY_LABEL[requested] ? requested : 'all';
+      if (requested && CATEGORY_LABEL[requested]) currentFilter = requested;
+    } catch (err) {
+      /* no-op */
     }
-
-    function syncFilterURL(filter) {
-      var url = new URL(window.location.href);
-      if (filter === 'all') url.searchParams.delete('category');
-      else url.searchParams.set('category', filter);
-      var next = url.pathname + url.search + url.hash;
-      var current = window.location.pathname + window.location.search + window.location.hash;
-      if (next !== current) window.history.pushState({ category: filter }, '', next);
-    }
-
-    currentFilter = filterFromURL();
 
     function applyFilter(filter) {
       currentFilter = filter;
@@ -117,14 +104,8 @@
 
     filterButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var filter = btn.getAttribute('data-filter');
-        syncFilterURL(filter);
-        applyFilter(filter);
+        applyFilter(btn.getAttribute('data-filter'));
       });
-    });
-
-    window.addEventListener('popstate', function () {
-      applyFilter(filterFromURL());
     });
 
     // Show counts on the filter buttons.
@@ -163,12 +144,6 @@
       A.hydrateIcons(caseRoot);
     } else {
       document.title = project.title + ' — Axis Web Agency';
-      // Point canonical + og:url at this specific case study.
-      var caseUrl = window.location.origin + '/work/' + encodeURIComponent(project.slug);
-      var canon = document.querySelector('link[data-dynamic-canonical]');
-      if (canon) canon.setAttribute('href', caseUrl);
-      var ogUrl = document.querySelector('meta[data-dynamic-og-url]');
-      if (ogUrl) ogUrl.setAttribute('content', caseUrl);
       var next = projects[(idx + 1) % projects.length];
       var serviceId = CATEGORY_SERVICE[project.category] || '';
       var contactHref = '/contact?service=' + encodeURIComponent(serviceId);
